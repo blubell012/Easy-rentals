@@ -1,0 +1,142 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Rentals - Two-Wheeler Booking</title>
+  <meta name="description" content="Book two-wheelers online at Easy Rentals. View available scooters and bikes and book instantly." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="customer-body">
+  <header class="navbar colorful">
+    <div>
+      <h1 class="logo">Easy Rentals</h1>
+      <p class="tagline">Pick a ride and book in minutes</p>
+    </div>
+    <a href="/admin" class="admin-link-btn">Admin Login</a>
+  </header>
+
+  <section class="hero hero-gradient">
+    <h2>Available Two Wheelers</h2>
+    <p>Choose a vehicle and continue to booking.</p>
+  </section>
+
+  <section id="vehicleCatalog" class="vehicle-grid"></section>
+
+  <section id="bookingSection" class="booking-section hidden">
+    <div class="card customer-card">
+      <h2 id="bookingTitle">Book Vehicle</h2>
+
+      <form id="previewForm">
+        <input type="hidden" id="selectedVehicleName" />
+
+        <div class="form-row">
+          <div>
+            <label>Pickup Date</label>
+            <input type="date" id="pickupDate" required />
+          </div>
+          <div>
+            <label>Pickup Time</label>
+            <select id="pickupTime" required></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Drop Date</label>
+            <input type="date" id="dropDate" required />
+          </div>
+          <div>
+            <label>Drop Time</label>
+            <select id="dropTime" required></select>
+          </div>
+        </div>
+
+        <button type="submit">Proceed to Booking</button>
+      </form>
+
+      <div id="previewBox" class="hidden preview-box">
+        <h3>Booking Summary</h3>
+        <p id="summaryVehicle"></p>
+        <p id="summaryHours"></p>
+        <p id="summaryPrice"></p>
+
+        <form id="bookingForm">
+          <div class="form-row">
+            <div>
+              <label>First Name</label>
+              <input type="text" id="bookFirstName" placeholder="First Name" required />
+            </div>
+            <div>
+              <label>Last Name</label>
+              <input type="text" id="bookLastName" placeholder="Last Name" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Age</label>
+              <input type="number" id="bookAge" placeholder="Age (min 18)" min="18" required />
+            </div>
+            <div>
+              <label>Phone Number</label>
+              <input type="tel" id="bookPhone" placeholder="10-digit number" required maxlength="10" />
+            </div>
+          </div>
+          <label>Address</label>
+          <textarea id="bookAddress" placeholder="Your address" required></textarea>
+          <label>License Number</label>
+          <input type="text" id="bookLicenseNumber" placeholder="License Number" required />
+          <button type="submit" id="payBookingBtn">Pay & Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="receiptSection" class="booking-section hidden">
+  <div class="card customer-card receipt-card">
+    <div class="receipt-header">
+      <div>
+        <p class="receipt-eyebrow">Payment Successful</p>
+        <h2>Booking Receipt</h2>
+      </div>
+      <span id="receiptNumber" class="receipt-number"></span>
+    </div>
+
+    <h3>Customer Details</h3>
+    <div class="receipt-grid">
+      <div><span>Name</span><strong id="receiptCustomer"></strong></div>
+      <div><span>Phone</span><strong id="receiptPhone"></strong></div>
+      <div><span>License Number</span><strong id="receiptLicense"></strong></div>
+      <div><span>Address</span><strong id="receiptAddress"></strong></div>
+    </div>
+
+    <h3>Ride Details</h3>
+    <div class="receipt-grid">
+      <div><span>Vehicle</span><strong id="receiptVehicle"></strong></div>
+      <div><span>Pickup</span><strong id="receiptPickup"></strong></div>
+      <div><span>Drop</span><strong id="receiptDrop"></strong></div>
+      <div><span>Duration</span><strong id="receiptHours"></strong></div>
+    </div>
+
+    <h3>Payment Details</h3>
+    <div class="receipt-grid">
+      <div><span>Payment Option</span><strong id="receiptPaymentMethod"></strong></div>
+      <div><span>Amount Paid</span><strong id="receiptTotal"></strong></div>
+    </div>
+
+    <p id="receiptPaymentId" class="receipt-payment"></p>
+
+    <div class="receipt-actions">
+      <button type="button" id="downloadBillBtn">Download Bill</button>
+      <button type="button" class="secondary-btn" id="newBookingBtn">New Booking</button>
+    </div>
+  </div>
+</section>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
